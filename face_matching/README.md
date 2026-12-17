@@ -13,8 +13,8 @@
 
 ---
 
-Two face encoders are trained with the same triplet loss. They differ in where they start: **Original** starts from ImageNet
-weights, **Unlearned** starts from the network of the unlearning stage.
+Two face encoders are trained with the same triplet loss. They differ in where they start: **Original**, called baseline in the
+paper, starts from ImageNet weights. **Unlearned** starts from the network of the unlearning stage.
 
 ```mermaid
 flowchart LR

@@ -46,14 +46,14 @@ flowchart LR
 
 The models:
 
-| Backbone | Original | Unlearned | C1, extended fine-tuning | C2, non-flip task |
+| Backbone | Original | Unlearned | C1, extended fine-tuning | C2, non-flip auxiliary task |
 |:--|:-:|:-:|:-:|:-:|
 | **EfficientNet-B5** | ✓ | ✓ | ✓ | ✓ |
 | **ResNet-152V2** | ✓ | ✓ | | |
 | **ViT-L/32** | ✓ | ✓ | | |
 
 C1 and C2 are controls. C1 trains longer without unlearning. C2 replaces the flip task with another task on the same pairs.
-Face matching compares Original and Unlearned, both with EfficientNet-B5.
+Face matching compares Original, called baseline in the paper, and Unlearned, both with EfficientNet-B5.
 
 ## Quick start
 

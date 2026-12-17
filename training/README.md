@@ -30,7 +30,7 @@ flowchart LR
 | **EfficientNet-B5** | Original | none | `effnetb5_original.sh` | 3 seeds |
 | | Unlearned | `effnetb5_unlearning_stage.sh` | `effnetb5_unlearned.sh` | 3 seeds |
 | | C1, extended fine-tuning | none | `effnetb5_C1_extended.sh` | 3 seeds |
-| | C2, non-flip task | `effnetb5_C2_stage1.sh` | `effnetb5_C2_nonflip.sh` | 3 seeds |
+| | C2, non-flip auxiliary task | `effnetb5_C2_stage1.sh` | `effnetb5_C2_nonflip.sh` | 3 seeds |
 | **ResNet-152V2** | Original | none | `resnet152v2_original.sh` | 1 |
 | | Unlearned | `resnet152v2_unlearning_stage.sh` | `resnet152v2_unlearned.sh` | 1 |
 | **ViT-L/32** | Original | none | `vitl32_original.sh` | 1 |
@@ -38,6 +38,16 @@ flowchart LR
 
 In R1 only the new layers are trained. In R2 the chosen blocks are trained as well. ViT-L/32 trains every layer from the start
 and has no R2.
+
+The code uses shorter names than the paper:
+
+| Code | Paper |
+|:--|:--|
+| stage 1, stage 2 | unlearning stage, downstream stage |
+| R1, R2 | first step with the backbone frozen, second step with blocks unfrozen |
+| `B4-B7`, `B4`, `B1-B4` | block4 to block7, block4, block1 to block4 |
+| `B5a-B7` | block5a_se_excite to block7 |
+| `conv3-conv5`, `conv3`, `conv1-conv3` | conv3 to conv5, conv3, conv1 to conv3 |
 
 ## Quick start
 
@@ -85,7 +95,12 @@ These are the values the models of the paper were trained with.
 | ResNet-152V2 | 224 | 200, 2e-5, 32 | 200, 1e-5, 16 | `conv3-conv5` |
 | ViT-L/32 | 384 | 200, 1e-5, 32 | no R2 | all layers |
 
-**Stage 2**, RMSprop, categorical cross-entropy, no horizontal flip:
+The 51 epochs of EfficientNet-B5 are the checkpoint at epoch 50 in the paper: the file called epoch 50 was saved after 51 epochs.
+
+Both images of a pair are rotated and shifted: the main image by up to 30° and 20% of its size, its copy by up to 50° and 50%.
+The two share their random numbers, so the copy moves in the same direction, only further.
+
+**Stage 2**, RMSprop with a constant rate, categorical cross-entropy:
 
 | Model | R1: epochs, rate, batch | R2: epochs, rate, batch | Blocks trained in R2 |
 |:--|:-:|:-:|:--|
@@ -97,6 +112,9 @@ These are the values the models of the paper were trained with.
 | ResNet-152V2 Unlearned | 200, 2e-5, 16 | 200, 2e-5, 16 | `conv3-conv5` |
 | ViT-L/32 Original | 200, 2e-5, 8 | no R2 | all layers |
 | ViT-L/32 Unlearned | 200, 2e-5, 32 | no R2 | all layers |
+
+The images are scaled to 0 to 1, and changed at random: rotation up to 30°, shifts up to 20%, brightness 0.5 to 1.5, shear 0.4,
+zoom up to 20%. They are never flipped.
 
 **Seed 1 of the unlearned EfficientNet-B5 is an earlier run** with a higher rate and a larger batch than seeds 2 and 3. The run
 script uses the values of seeds 2 and 3. To train with the values of seed 1:

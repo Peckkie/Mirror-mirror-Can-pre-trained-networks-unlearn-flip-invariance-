@@ -54,6 +54,8 @@ mini-imagenet/
 | `val` | 6,000 | 6,000 | 12,000 |
 | `test` | 3,000 | 3,000 | 6,000 |
 
+The flip-discrimination accuracy in the paper (0.909 for EfficientNet-B5) is measured on the 6,000 pairs of `test`.
+
 Keep the order of the rows, because training reads the images in this order. The folders `train`, `val` and `test` of the
 download are the class split of mini-ImageNet. They are not the `subset` of this list: every subset holds images of all
 100 classes.
