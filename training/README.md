@@ -152,5 +152,5 @@ Each run writes `model.h5`, `model.json`, `model.weights.h5`, `checkpoints/` and
   each resume, so one uninterrupted run is close to the original training but not equal to it.
 - **ViT-L/32 Unlearned** was rebuilt from the architecture stored in the trained model file, because its script was not kept.
   Its classification head is not the same as the head of ViT-L/32 Original.
-- **The face-matching experiment of the paper is not in this folder.**
+- **The face-matching experiment** is in [`face_matching/`](../face_matching).
 - **The ultrasound images and the trained weights are not included**, because they come from patient data.

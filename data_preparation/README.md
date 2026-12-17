@@ -13,6 +13,7 @@
 | Data | Used for | In this repository |
 |:--|:--|:--|
 | **mini-ImageNet** | stage 1: unlearning, and the control C2 | the pair list of the paper and the script behind it; the images are public |
+| **CelebA** | face matching | the list of identities and the script, in [`face_matching/`](../face_matching); the images are public |
 | **Ultrasound** | stage 2: fine-tuning and tests | the script only; **the images and their lists are not public** |
 
 ## mini-ImageNet

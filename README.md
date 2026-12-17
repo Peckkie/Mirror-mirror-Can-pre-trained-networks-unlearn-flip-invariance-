@@ -2,7 +2,7 @@
 
 # Mirror, mirror: Can pre-trained networks unlearn flip invariance?
 
-**Code of the paper: data preparation, the unlearning steps, and the training of every ultrasound model**
+**Code of the paper: data preparation, the unlearning steps, the training of every ultrasound model, and face matching**
 
 ![Python](https://img.shields.io/badge/Python-3.6%20%7C%203.9-3776AB?logo=python&logoColor=white)
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-2.6%20%7C%202.10-FF6F00?logo=tensorflow&logoColor=white)
@@ -41,7 +41,8 @@ flowchart LR
 |:--|:--|
 | [`data_preparation/`](data_preparation) | the mini-ImageNet pair list of the paper, and the scripts that make the pair list and the ultrasound splits |
 | [`unlearning_steps/`](unlearning_steps/unlearning_steps.ipynb) | a notebook that shows the unlearning stage step by step, with its output |
-| [`training/`](training) | the training code, one run script per model, with the exact settings |
+| [`training/`](training) | the training code of the ultrasound models, one run script per model, with the settings of the paper |
+| [`face_matching/`](face_matching) | the face-matching experiment: the list of CelebA identities, training with triplet loss, and the test metrics |
 
 The models:
 
@@ -52,6 +53,7 @@ The models:
 | **ViT-L/32** | ✓ | ✓ | | |
 
 C1 and C2 are controls. C1 trains longer without unlearning. C2 replaces the flip task with another task on the same pairs.
+Face matching compares Original and Unlearned, both with EfficientNet-B5.
 
 ## Quick start
 
@@ -83,6 +85,7 @@ cd ../unlearning_steps && jupyter notebook unlearning_steps.ipynb
 | Data | Available |
 |:--|:--|
 | mini-ImageNet | public; the download page and the pair list are in [`data_preparation/`](data_preparation) |
+| CelebA | public, for non-commercial research; the identities we used are in [`face_matching/celeba_identities.csv`](face_matching/celeba_identities.csv) |
 | Ultrasound images | **not shared**, because they come from patients. The same holds for the image lists and the trained weights |
 
 Stage 2 can be run on your own images. The two columns it needs are described in
