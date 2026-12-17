@@ -1,0 +1,11 @@
+# local paths, data and outputs stay on your machine
+config.sh
+*.csv
+!data_preparation/mini_imagenet_pairs.csv
+splits/
+*.h5
+*.npz
+outputs/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
