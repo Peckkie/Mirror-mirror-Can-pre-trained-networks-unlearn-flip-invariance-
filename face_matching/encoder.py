@@ -1,23 +1,28 @@
 """Face encoder: EfficientNet-B5 backbone, four dense layers, 128 values of length 1. Also reads the face images."""
 from functools import lru_cache
 
+import efficientnet.tfkeras as efn  # also registers the layers needed to load the unlearning model
 import numpy as np
 import tensorflow as tf
 from tensorflow.keras.layers import BatchNormalization, Dense, Dropout, GlobalAveragePooling2D, Input, Lambda
-from tensorflow.keras.models import Model
+from tensorflow.keras.models import Model, load_model
 
 IMAGE_SIZE = 300
-TRAINED_LAYERS = 27  # only the last 27 layers of the backbone are trained
+TRAINED_LAYERS = 27  # only the last 27 layers of the backbone are trained, starting at block7b_se_squeeze
 
 
-def build_backbone(init):
-    """original: ImageNet weights."""
+def build_backbone(init, checkpoint=None):
+    """original: ImageNet weights. unlearned: backbone of the stage-1 model, or only its layers without a checkpoint."""
     shape = (IMAGE_SIZE, IMAGE_SIZE, 3)
-    return tf.keras.applications.EfficientNetB5(weights='imagenet', include_top=False, input_shape=shape)
+    if init == 'original':
+        return tf.keras.applications.EfficientNetB5(weights='imagenet', include_top=False, input_shape=shape)
+    if checkpoint:
+        return load_model(checkpoint, compile=False).get_layer('efficientnet-b5')
+    return efn.EfficientNetB5(weights=None, include_top=False, input_shape=shape)
 
 
-def build_encoder(init):
-    backbone = build_backbone(init)
+def build_encoder(init, checkpoint=None):
+    backbone = build_backbone(init, checkpoint)
     for layer in backbone.layers[:-TRAINED_LAYERS]:
         layer.trainable = False
     image = Input((IMAGE_SIZE, IMAGE_SIZE, 3), name='encoder_input')

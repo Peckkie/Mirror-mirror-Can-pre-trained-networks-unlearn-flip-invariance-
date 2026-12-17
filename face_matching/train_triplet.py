@@ -1,5 +1,5 @@
 """
-Train a face encoder with triplet loss, from ImageNet weights (original).
+Train a face encoder with triplet loss, from ImageNet weights (original) or from the unlearning model (unlearned).
 
 Writes to --out_dir: encoder.weights.h5 (after the last epoch, used in the paper), best.weights.h5 (highest accuracy
 on the validation triplets) and tensorboard/.
@@ -12,7 +12,8 @@ from pathlib import Path
 def parse_args():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--faces_dir', type=Path, required=True, help='output of prepare_faces.py')
-    ap.add_argument('--init', choices=['original'], required=True)
+    ap.add_argument('--init', choices=['original', 'unlearned'], required=True)
+    ap.add_argument('--checkpoint', help='stage-1 model.h5, needed for --init unlearned')
     ap.add_argument('--out_dir', type=Path, required=True)
     ap.add_argument('--epochs', type=int, default=200)
     ap.add_argument('--batchsize', type=int, default=8)
@@ -20,7 +21,10 @@ def parse_args():
     ap.add_argument('--margin', type=float, default=1.0)
     ap.add_argument('--pixels', choices=['raw', 'scaled'], default='scaled', help='0 to 255, or -1 to 1 (paper)')
     ap.add_argument('--gpu', default='0')
-    return ap.parse_args()
+    args = ap.parse_args()
+    if args.init == 'unlearned' and not args.checkpoint:
+        ap.error('--init unlearned needs --checkpoint')
+    return args
 
 
 def main():
@@ -33,7 +37,7 @@ def main():
     from encoder import build_encoder, read_batch
 
     triplets = pd.read_csv(args.faces_dir / 'triplets.csv')
-    encoder = build_encoder(args.init)
+    encoder = build_encoder(args.init, args.checkpoint)
     # the learning rate falls to 0 along a cosine and starts again, after 1000, 2000, 4000, ... steps
     rate = tf.keras.optimizers.schedules.CosineDecayRestarts(args.lr, first_decay_steps=1000)
     optimizer = tf.keras.optimizers.Adam(rate)
