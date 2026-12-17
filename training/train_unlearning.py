@@ -1,4 +1,4 @@
-"""Stage 1 on mini-ImageNet pairs: flip-invariance unlearning.
+"""Stage 1 on mini-ImageNet pairs: flip-invariance unlearning (--task flip) or the non-flip control C2 (--task sameimg).
 
 R1 trains the two-image input adapter and the new head. R2 loads the R1 model and also trains the chosen blocks.
 """
@@ -8,7 +8,7 @@ import os
 import pandas as pd
 import tensorflow as tf
 
-from data.pairs import batch_datagen, flip_generator
+from data.pairs import batch_datagen, flip_generator, same_image_generator
 from models import MODULES, get_backbone
 from training_utils import make_callbacks, save_model, select_gpu
 
@@ -23,7 +23,7 @@ def steps(n_images, batch_size):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--network_name', required=True, choices=list(MODULES))
-    p.add_argument('--task', default='flip', choices=['flip'])
+    p.add_argument('--task', default='flip', choices=['flip', 'sameimg'])
     p.add_argument('--R', type=int, required=True, choices=[1, 2])
     p.add_argument('--unfreeze', help='R2 only: the blocks to train, see BLOCKS in the module of the backbone')
     p.add_argument('--checkpoint', help='R2: the R1 model (.h5). With --resume: the model to continue')
@@ -54,10 +54,11 @@ def main():
     pairs = pd.read_csv(args.pairs_csv, dtype=str)
     pairs['img_path'] = [os.path.join(args.image_dir, path) for path in pairs['img_path']]
     flows, n_steps = {}, {}
-    for subset in ('train', 'val'):
+    for subset, seed in (('train', 32), ('val', 33)):
         df = pairs[pairs['subset'] == subset].reset_index(drop=True)
         main_flow, copy_flow = batch_datagen(df, backbone.IMAGE_SIZE, args.batchsize)
-        flows[subset] = flip_generator(main_flow, copy_flow)
+        flows[subset] = (flip_generator(main_flow, copy_flow) if args.task == 'flip'
+                         else same_image_generator(main_flow, copy_flow, seed))
         n_steps[subset] = steps(len(df), args.batchsize)
 
     os.makedirs(args.out_dir, exist_ok=True)
