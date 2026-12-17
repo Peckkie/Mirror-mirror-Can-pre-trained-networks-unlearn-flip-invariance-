@@ -23,8 +23,9 @@ def build_backbone(init, checkpoint=None):
 
 def build_encoder(init, checkpoint=None):
     backbone = build_backbone(init, checkpoint)
-    for layer in backbone.layers[:-TRAINED_LAYERS]:
-        layer.trainable = False
+    # Set every layer: a stage-1 model keeps the frozen state it was saved with, also for layers among the last 27.
+    for i, layer in enumerate(backbone.layers):
+        layer.trainable = i >= len(backbone.layers) - TRAINED_LAYERS
     image = Input((IMAGE_SIZE, IMAGE_SIZE, 3), name='encoder_input')
     x = GlobalAveragePooling2D(name='encoder_pooling')(backbone(image))
     for units, dropout in ((1024, 0.3), (512, 0.2), (256, 0.05)):
