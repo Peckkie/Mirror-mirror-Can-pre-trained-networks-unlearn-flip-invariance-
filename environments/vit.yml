@@ -1,0 +1,13 @@
+# ViT-L/32
+# conda env create -f environments/vit.yml
+name: mirror-vit
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.9.21
+  - pip
+  - cudatoolkit=11.2.2
+  - cudnn=8.1.0.77
+  - pip:
+      - -r ../training/requirements-vit.txt

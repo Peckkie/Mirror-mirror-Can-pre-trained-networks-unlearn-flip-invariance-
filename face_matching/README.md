@@ -51,8 +51,10 @@ it from its own page.
 **1. Install.**
 
 ```bash
+conda env create -f environments/face.yml
+conda activate mirror-face
+export LD_LIBRARY_PATH=$CONDA_PREFIX/lib    # lets TensorFlow find CUDA
 cd face_matching
-pip install -r requirements.txt
 ```
 
 **2. Prepare the faces.** The CelebA folder needs `img_celeba/` (the in-the-wild images) and `Anno/`.

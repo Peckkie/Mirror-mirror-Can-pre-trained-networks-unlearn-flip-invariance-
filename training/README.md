@@ -54,10 +54,14 @@ The code uses shorter names than the paper:
 **1. Install.** The CNNs and the ViT need different TensorFlow versions, so use two environments.
 
 ```bash
+conda env create -f environments/cnn.yml    # EfficientNet-B5 and ResNet-152V2
+conda env create -f environments/vit.yml    # ViT-L/32
+conda activate mirror-cnn                   # or mirror-vit
+export LD_LIBRARY_PATH=$CONDA_PREFIX/lib    # lets TensorFlow find CUDA
 cd training
-pip install -r requirements-cnn.txt    # EfficientNet-B5 and ResNet-152V2
-pip install -r requirements-vit.txt    # ViT-L/32, in a second environment
 ```
+
+Without conda, install `requirements-cnn.txt` or `requirements-vit.txt` with pip, and CUDA 11.2 and cuDNN 8.1 yourself.
 
 **2. Set your paths.**
 

@@ -1,0 +1,13 @@
+# Face matching
+# conda env create -f environments/face.yml
+name: mirror-face
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.8.20
+  - pip
+  - cudatoolkit=11.2.2
+  - cudnn=8.1.0.77
+  - pip:
+      - -r ../face_matching/requirements.txt

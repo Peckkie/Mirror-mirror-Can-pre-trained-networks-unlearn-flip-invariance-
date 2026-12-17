@@ -1,0 +1,15 @@
+# EfficientNet-B5 and ResNet-152V2, data preparation, and the notebook of the unlearning steps
+# conda env create -f environments/cnn.yml
+name: mirror-cnn
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.6.9
+  - pip
+  - cudatoolkit=11.2.2
+  - cudnn=8.1.0.77
+  - pip:
+      - -r ../training/requirements-cnn.txt
+      - matplotlib==3.3.4  # the two lines below are for the notebook only
+      - notebook==6.3.0

@@ -8,7 +8,7 @@
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-2.6%20%7C%202.10-FF6F00?logo=tensorflow&logoColor=white)
 ![Backbones](https://img.shields.io/badge/backbones-EfficientNet--B5%20%7C%20ResNet--152V2%20%7C%20ViT--L%2F32-257de0)
 
-[Idea](#the-idea) · [Contents](#contents) · [Quick start](#quick-start) · [Data](#data) · [Citation](#citation)
+[Idea](#the-idea) · [Contents](#contents) · [Quick start](#quick-start) · [Environments](#environments) · [Data](#data) · [Citation](#citation)
 
 </div>
 
@@ -39,6 +39,7 @@ flowchart LR
 
 | Folder | What is inside |
 |:--|:--|
+| [`environments/`](environments) | three conda environments with the versions we used |
 | [`data_preparation/`](data_preparation) | the mini-ImageNet pair list of the paper, and the scripts that make the pair list and the ultrasound splits |
 | [`unlearning_steps/`](unlearning_steps/unlearning_steps.ipynb) | a notebook that shows the unlearning stage step by step, with its output |
 | [`training/`](training) | the training code of the ultrasound models, one run script per model, with the settings of the paper |
@@ -59,8 +60,11 @@ Face matching compares Original, called baseline in the paper, and Unlearned, bo
 
 ```bash
 git clone https://github.com/Peckkie/Mirror-mirror-Can-pre-trained-networks-unlearn-flip-invariance-.git mirror-mirror
-cd mirror-mirror/training
-pip install -r requirements-cnn.txt             # ViT-L/32 needs requirements-vit.txt in a second environment
+cd mirror-mirror
+conda env create -f environments/cnn.yml        # Python, TensorFlow, CUDA and cuDNN
+conda activate mirror-cnn
+export LD_LIBRARY_PATH=$CONDA_PREFIX/lib        # lets TensorFlow find CUDA
+cd training
 cp config.example.sh config.sh                  # then set your own paths in config.sh
 ```
 
@@ -76,9 +80,19 @@ The other models work the same way. See [`training/README.md`](training/README.m
 To follow the unlearning stage on four demo images, no dataset is needed:
 
 ```bash
-pip install jupyter matplotlib
 cd ../unlearning_steps && jupyter notebook unlearning_steps.ipynb
 ```
+
+## Environments
+
+| File | For | Python | TensorFlow |
+|:--|:--|:-:|:-:|
+| [`cnn.yml`](environments/cnn.yml) | EfficientNet-B5, ResNet-152V2, data preparation, the notebook | 3.6.9 | 2.6.2 |
+| [`vit.yml`](environments/vit.yml) | ViT-L/32 | 3.9.21 | 2.10.0 |
+| [`face.yml`](environments/face.yml) | face matching | 3.8.20 | 2.10.0 |
+
+All three bring CUDA 11.2 and cuDNN 8.1 and need Linux with an NVIDIA GPU. We used the drivers 470 and 510. The Python packages are
+listed in the `requirements` files next to the code. Set `LD_LIBRARY_PATH` as above each time you activate an environment.
 
 ## Data
 
