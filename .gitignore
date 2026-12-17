@@ -2,7 +2,9 @@
 config.sh
 *.csv
 !data_preparation/mini_imagenet_pairs.csv
+!face_matching/celeba_identities.csv
 splits/
+face_matching/faces/
 *.h5
 *.npz
 outputs/
