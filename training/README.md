@@ -89,12 +89,24 @@ These are the values the models of the paper were trained with.
 
 | Model | R1: epochs, rate, batch | R2: epochs, rate, batch | Blocks trained in R2 |
 |:--|:-:|:-:|:--|
-| EfficientNet-B5 Original, Unlearned, C2 | 200, 2e-5, 8 | 200, 1e-5, 8 | `B5a-B7` |
+| EfficientNet-B5 Original, C2 | 200, 2e-5, 8 | 200, 1e-5, 8 | `B5a-B7` |
+| EfficientNet-B5 Unlearned, seeds 2 and 3 | 200, 2e-5, 8 | 200, 1e-5, 8 | `B5a-B7` |
+| EfficientNet-B5 Unlearned, seed 1 | 200, 2e-5, 16 | 200, **2e-5**, **16** | `B5a-B7` |
 | EfficientNet-B5 C1 | 200, 2e-5, 8 | 600, 1e-5, 8 | `B5a-B7` |
 | ResNet-152V2 Original | 200, 2e-5, 32 | 200, 2e-5, 16 | `conv3-conv5` |
 | ResNet-152V2 Unlearned | 200, 2e-5, 16 | 200, 2e-5, 16 | `conv3-conv5` |
 | ViT-L/32 Original | 200, 2e-5, 8 | no R2 | all layers |
 | ViT-L/32 Unlearned | 200, 2e-5, 32 | no R2 | all layers |
+
+**Seed 1 of the unlearned EfficientNet-B5 is an earlier run** with a higher rate and a larger batch than seeds 2 and 3. The run
+script uses the values of seeds 2 and 3. To train with the values of seed 1:
+
+```bash
+EXTRA_ARGS="--batchsize 16 --lr 2e-5" bash scripts/effnetb5_unlearned.sh 1 0
+```
+
+The R2 values come from its model file and training log. Its R1 model was not kept, so the R1 values are those of the other
+runs of the same series.
 
 <details>
 <summary><b>Comparison of the blocks unfrozen in stage 1</b></summary>
