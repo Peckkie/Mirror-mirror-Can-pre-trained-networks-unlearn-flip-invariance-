@@ -42,3 +42,37 @@ def unfreeze_downstream(model, init, blocks):
     set_trainable(layers, **BLOCKS[blocks])
     head.trainable = True
     return model
+
+
+def build_unlearning():
+    """Unlearning R1: two images -> 6 channels -> 1x1 convolution -> frozen backbone -> one sigmoid unit."""
+    first = Input((IMAGE_SIZE, IMAGE_SIZE, 3))
+    second = Input((IMAGE_SIZE, IMAGE_SIZE, 3))
+    x = Concatenate(axis=-1)([first, second])
+    x = Conv2D(3, (1, 1), activation='relu')(x)
+    x = BatchNormalization()(x)
+    backbone = efn.EfficientNetB5(weights='imagenet', include_top=False)
+    for layer in backbone.layers:
+        layer.trainable = False
+    x = GlobalAveragePooling2D(name='head_pooling')(backbone(x))
+    x = Dropout(0.5, name='head_dropout')(x)
+    output = Dense(1, activation='sigmoid', name='prediction_layer')(x)
+    return Model([first, second], output)
+
+
+def unfreeze_unlearning(model, blocks):
+    """Unlearning R2: train the chosen blocks, the input adapter and the head."""
+    set_trainable(model.get_layer(BACKBONE).layers, **BLOCKS[blocks])
+    return model
+
+
+def build_unlearned(checkpoint, num_classes):
+    """Downstream R1 after unlearning: keep the backbone of the stage-1 model, drop its adapter and its head."""
+    backbone = load(checkpoint).get_layer(BACKBONE)
+    for layer in backbone.layers:
+        layer.trainable = False
+    image = Input((IMAGE_SIZE, IMAGE_SIZE, 3), name='new_input')
+    x = GlobalAveragePooling2D()(backbone(image))
+    x = Dropout(0.5)(x)
+    output = Dense(num_classes, activation='softmax', name='prediction_layer')(x)
+    return Model(image, output)
