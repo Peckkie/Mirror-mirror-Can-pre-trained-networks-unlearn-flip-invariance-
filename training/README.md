@@ -108,10 +108,9 @@ The two share their random numbers, so the copy moves in the same direction, onl
 
 | Model | R1: epochs, rate, batch | R2: epochs, rate, batch | Blocks trained in R2 |
 |:--|:-:|:-:|:--|
-| EfficientNet-B5 Original, C2 | 200, 2e-5, 8 | 200, 1e-5, 8 | `B5a-B7` |
-| EfficientNet-B5 Unlearned, seeds 2 and 3 | 200, 2e-5, 8 | 200, 1e-5, 8 | `B5a-B7` |
-| EfficientNet-B5 Unlearned, seed 1 | 200, 2e-5, 16 | 200, **2e-5**, **16** | `B5a-B7` |
+| EfficientNet-B5 Original, Unlearned, C2 | 200, 2e-5, 8 | 200, 1e-5, 8 | `B5a-B7` |
 | EfficientNet-B5 C1 | 200, 2e-5, 8 | 600, 1e-5, 8 | `B5a-B7` |
+| EfficientNet-B5 Unlearned, other stage-1 blocks (Table 2) | 200, 2e-5, 16 | 200, **2e-5**, **16** | `B5a-B7` |
 | ResNet-152V2 Original | 200, 2e-5, 32 | 200, 2e-5, 16 | `conv3-conv5` |
 | ResNet-152V2 Unlearned | 200, 2e-5, 16 | 200, 2e-5, 16 | `conv3-conv5` |
 | ViT-L/32 Original | 200, 2e-5, 8 | no R2 | all layers |
@@ -120,26 +119,20 @@ The two share their random numbers, so the copy moves in the same direction, onl
 The images are scaled to 0 to 1, and changed at random: rotation up to 30°, shifts up to 20%, brightness 0.5 to 1.5, shear 0.4,
 zoom up to 20%. They are never flipped.
 
-**Seed 1 of the unlearned EfficientNet-B5 is an earlier run** with a higher rate and a larger batch than seeds 2 and 3. The run
-script uses the values of seeds 2 and 3. To train with the values of seed 1:
-
-```bash
-EXTRA_ARGS="--batchsize 16 --lr 2e-5" bash scripts/effnetb5_unlearned.sh 1 0
-```
-
-The R2 values come from its model file and training log. Its R1 model was not kept, so the R1 values are those of the other
-runs of the same series.
+All twelve EfficientNet-B5 runs of Tables 3, 4 and 7 (four models, seeds 1, 2 and 3) use the values in the first two rows.
+The three single runs of Table 2 that compare the blocks unfrozen in stage 1 (`B4`, `B1-B4`, `B5a-B7`) used a larger rate and
+batch in stage 2, as in the third row; see below how to train them.
 
 <details>
 <summary><b>Comparison of the blocks unfrozen in stage 1</b></summary>
 
 <br/>
 
-Pass the blocks as the last argument, for both stages:
+Pass the blocks as the last argument, for both stages, and the stage-2 rate and batch of these runs:
 
 ```bash
 bash scripts/effnetb5_unlearning_stage.sh 0 B1-B4
-bash scripts/effnetb5_unlearned.sh 1 0 B1-B4
+EXTRA_ARGS="--batchsize 16 --lr 2e-5" bash scripts/effnetb5_unlearned.sh 1 0 B1-B4
 ```
 
 | Backbone | Blocks | Epochs in R2 of stage 1 |
@@ -174,5 +167,5 @@ Each run writes `model.h5`, `model.json`, `model.weights.h5`, `checkpoints/` and
   each resume, so one uninterrupted run is close to the original training but not equal to it.
 - **ViT-L/32 Unlearned** was rebuilt from the architecture stored in the trained model file, because its script was not kept.
   Its classification head is not the same as the head of ViT-L/32 Original.
-- **The face-matching experiment** is in [`face_matching/`](../face_matching).
+- **To evaluate the trained models** and compute the tables of the paper, see [`evaluation/`](../evaluation).
 - **The ultrasound images and the trained weights are not included**, because they come from patient data.
