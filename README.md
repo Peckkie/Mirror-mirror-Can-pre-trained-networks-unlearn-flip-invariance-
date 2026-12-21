@@ -39,7 +39,7 @@ flowchart LR
 
 | Folder | What is inside |
 |:--|:--|
-| [`environments/`](environments) | three conda environments with the versions we used |
+| [`environments/`](environments) | two conda environments with the versions we used |
 | [`data_preparation/`](data_preparation) | the mini-ImageNet pair list of the paper, and the scripts that make the pair list and the ultrasound splits |
 | [`unlearning_steps/`](unlearning_steps/unlearning_steps.ipynb) | a notebook that shows the unlearning stage step by step, with its output |
 | [`training/`](training) | the training code of the ultrasound models, one run script per model, with the settings of the paper |
