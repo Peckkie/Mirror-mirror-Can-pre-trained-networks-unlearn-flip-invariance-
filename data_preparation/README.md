@@ -13,7 +13,6 @@
 | Data | Used for | In this repository |
 |:--|:--|:--|
 | **mini-ImageNet** | stage 1: unlearning, and the control C2 | the pair list of the paper and the script behind it; the images are public |
-| **CelebA** | face matching | the list of identities and the script, in [`face_matching/`](../face_matching); the images are public |
 | **Ultrasound** | stage 2: fine-tuning and tests | the script only; **the images and their lists are not public** |
 
 ## mini-ImageNet
@@ -96,6 +95,9 @@ The script also counts the cases that two sets share. In our data this number is
 |:--|:--|
 | `Path Crop` | path of the image |
 | `Sub_class_New` | one of the 15 classes: `AB01` to `AB07`, `AB081`, `AB082`, `AB083`, `AB09` to `AB12`, `Normal` |
+
+The test CSVs need a third column, `Case`, the patient of each image: the confidence intervals of
+[`evaluation/`](../evaluation) resample patients.
 
 The ultrasound images are scaled, rotated, shifted, sheared, zoomed and changed in brightness during training, but never
 flipped. See [`training/data/ultrasound.py`](../training/data/ultrasound.py).

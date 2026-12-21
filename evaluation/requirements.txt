@@ -1,0 +1,7 @@
+# Statistics of the evaluation (compare_models.py, roc_pr.py, flip_consistency.py --per_image). CPU only.
+# These are the versions the tables were checked with. predict.py, flip_consistency.py with models and
+# flip_discrimination.py need TensorFlow: use environments/cnn.yml, or environments/vit.yml for ViT-L/32.
+numpy==2.0.2
+pandas==2.3.3
+scipy==1.13.1
+scikit-learn==1.6.1
