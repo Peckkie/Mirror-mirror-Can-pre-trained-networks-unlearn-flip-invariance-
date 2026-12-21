@@ -1,0 +1,59 @@
+{
+  "title": "Mirror, mirror: Can pre-trained networks unlearn flip invariance? (code)",
+  "upload_type": "software",
+  "description": "Code of the paper \"Mirror, mirror: Can pre-trained networks unlearn flip invariance?\". Flip-invariance unlearning is an auxiliary training stage in which an ImageNet-pretrained backbone learns to tell an image pair from its horizontally mirrored version, before it is fine-tuned on 15-class upper-abdominal ultrasound classification. The archive holds the data preparation and the mini-ImageNet pair list, a notebook of the unlearning steps, the training code and run scripts of every ultrasound model (EfficientNet-B5 original, unlearned and the controls C1 and C2 with seeds 1 to 3; ResNet-152V2 and ViT-L/32), and the evaluation scripts behind the tables of the paper and of S1 Appendix. The ultrasound images, image lists, trained weights and per-image predictions are not included, because they come from patients.",
+  "creators": [
+    {
+      "name": "Intharah, Thanapong",
+      "affiliation": "Visual Intelligence Laboratory, Department of Statistics, Faculty of Science, Khon Kaen University, Khon Kaen, Thailand"
+    },
+    {
+      "name": "Wiratchawa, Kannika",
+      "affiliation": "Visual Intelligence Laboratory, Department of Statistics, Faculty of Science, Khon Kaen University, Khon Kaen, Thailand"
+    },
+    {
+      "name": "Wanna, Yupaporn",
+      "affiliation": "Visual Intelligence Laboratory, Department of Statistics, Faculty of Science, Khon Kaen University, Khon Kaen, Thailand"
+    },
+    {
+      "name": "Ratchakom, Punramon",
+      "affiliation": "Visual Intelligence Laboratory, Department of Statistics, Faculty of Science, Khon Kaen University, Khon Kaen, Thailand"
+    },
+    {
+      "name": "Junsawang, Prem",
+      "affiliation": "Visual Intelligence Laboratory, Department of Statistics, Faculty of Science, Khon Kaen University, Khon Kaen, Thailand"
+    },
+    {
+      "name": "Techasen, Anchalee",
+      "affiliation": "Faculty of Associated Medical Sciences, Khon Kaen University, Khon Kaen, Thailand; Cholangiocarcinoma Research Institute, Khon Kaen University, Khon Kaen, Thailand"
+    },
+    {
+      "name": "Titapun, Attapol",
+      "affiliation": "Cholangiocarcinoma Research Institute, Khon Kaen University, Khon Kaen, Thailand; Department of Surgery, Faculty of Medicine, Khon Kaen University, Khon Kaen, Thailand"
+    },
+    {
+      "name": "Boonrod, Arunnit",
+      "affiliation": "Department of Radiology, Faculty of Medicine, Khon Kaen University, Khon Kaen, Thailand"
+    },
+    {
+      "name": "Laopaiboon, Vallop",
+      "affiliation": "Cholangiocarcinoma Research Institute, Khon Kaen University, Khon Kaen, Thailand; Department of Radiology, Faculty of Medicine, Khon Kaen University, Khon Kaen, Thailand"
+    },
+    {
+      "name": "Chamadol, Nittaya",
+      "affiliation": "Cholangiocarcinoma Research Institute, Khon Kaen University, Khon Kaen, Thailand; Department of Radiology, Faculty of Medicine, Khon Kaen University, Khon Kaen, Thailand"
+    }
+  ],
+  "license": "mit",
+  "access_right": "open",
+  "keywords": [
+    "machine unlearning",
+    "flip invariance",
+    "transfer learning",
+    "ultrasound",
+    "EfficientNet",
+    "ResNet",
+    "Vision Transformer",
+    "deep learning"
+  ]
+}

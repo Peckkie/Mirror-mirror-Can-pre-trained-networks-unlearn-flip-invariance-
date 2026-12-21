@@ -2,13 +2,13 @@
 
 # Mirror, mirror: Can pre-trained networks unlearn flip invariance?
 
-**Code of the paper: data preparation, the unlearning steps, the training of every ultrasound model, and face matching**
+**Code of the paper: data preparation, the unlearning steps, the training of every ultrasound model, and the evaluation**
 
 ![Python](https://img.shields.io/badge/Python-3.6%20%7C%203.9-3776AB?logo=python&logoColor=white)
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-2.6%20%7C%202.10-FF6F00?logo=tensorflow&logoColor=white)
 ![Backbones](https://img.shields.io/badge/backbones-EfficientNet--B5%20%7C%20ResNet--152V2%20%7C%20ViT--L%2F32-257de0)
 
-[Idea](#the-idea) · [Contents](#contents) · [Quick start](#quick-start) · [Environments](#environments) · [Data](#data) · [Citation](#citation)
+[Idea](#the-idea) · [Contents](#contents) · [Quick start](#quick-start) · [Environments](#environments) · [Data](#data) · [Citation](#citation) · [License](#license)
 
 </div>
 
@@ -43,7 +43,7 @@ flowchart LR
 | [`data_preparation/`](data_preparation) | the mini-ImageNet pair list of the paper, and the scripts that make the pair list and the ultrasound splits |
 | [`unlearning_steps/`](unlearning_steps/unlearning_steps.ipynb) | a notebook that shows the unlearning stage step by step, with its output |
 | [`training/`](training) | the training code of the ultrasound models, one run script per model, with the settings of the paper |
-| [`face_matching/`](face_matching) | the face-matching experiment: the list of CelebA identities, training with triplet loss, and the test metrics |
+| [`evaluation/`](evaluation) | predictions of the trained models, and the scripts behind the tables of the paper and of S1 Appendix: metrics, bootstrap intervals, McNemar tests, ROC and PR analysis, flip consistency, flip discrimination |
 
 The models:
 
@@ -54,7 +54,7 @@ The models:
 | **ViT-L/32** | ✓ | ✓ | | |
 
 C1 and C2 are controls. C1 trains longer without unlearning. C2 replaces the flip task with another task on the same pairs.
-Face matching compares Original, called baseline in the paper, and Unlearned, both with EfficientNet-B5.
+EfficientNet-B5 is trained with seeds 1, 2 and 3; ResNet-152V2 and ViT-L/32 are single runs.
 
 ## Quick start
 
@@ -87,11 +87,10 @@ cd ../unlearning_steps && jupyter notebook unlearning_steps.ipynb
 
 | File | For | Python | TensorFlow |
 |:--|:--|:-:|:-:|
-| [`cnn.yml`](environments/cnn.yml) | EfficientNet-B5, ResNet-152V2, data preparation, the notebook | 3.6.9 | 2.6.2 |
+| [`cnn.yml`](environments/cnn.yml) | EfficientNet-B5, ResNet-152V2, data preparation, evaluation, the notebook | 3.6.9 | 2.6.2 |
 | [`vit.yml`](environments/vit.yml) | ViT-L/32 | 3.9.21 | 2.10.0 |
-| [`face.yml`](environments/face.yml) | face matching | 3.8.20 | 2.10.0 |
 
-All three bring CUDA 11.2 and cuDNN 8.1 and need Linux with an NVIDIA GPU. We used the drivers 470 and 510. The Python packages are
+Both bring CUDA 11.2 and cuDNN 8.1 and need Linux with an NVIDIA GPU. We used the drivers 470 and 510. The Python packages are
 listed in the `requirements` files next to the code. Set `LD_LIBRARY_PATH` as above each time you activate an environment.
 
 ## Data
@@ -99,12 +98,17 @@ listed in the `requirements` files next to the code. Set `LD_LIBRARY_PATH` as ab
 | Data | Available |
 |:--|:--|
 | mini-ImageNet | public; the download page and the pair list are in [`data_preparation/`](data_preparation) |
-| CelebA | public, for non-commercial research; the identities we used are in [`face_matching/celeba_identities.csv`](face_matching/celeba_identities.csv) |
-| Ultrasound images | **not shared**, because they come from patients. The same holds for the image lists and the trained weights |
+| Ultrasound images | **not shared**, because they come from patients. The same holds for the image lists, the trained weights and the per-image predictions |
 
 Stage 2 can be run on your own images. The two columns it needs are described in
 [`data_preparation/README.md`](data_preparation/README.md#ultrasound).
 
 ## Citation
 
-The paper is not published yet. The reference will be added here.
+Please cite the paper; its reference will be added here when it is published. Each release of this code is archived on
+Zenodo with its own DOI. GitHub shows the reference of the code under "Cite this repository", from
+[`CITATION.cff`](CITATION.cff).
+
+## License
+
+The code is released under the [MIT License](LICENSE). mini-ImageNet and the ImageNet weights keep their own terms of use.
