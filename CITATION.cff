@@ -34,6 +34,7 @@ authors:
     given-names: "Nittaya"
     affiliation: "Cholangiocarcinoma Research Institute, Khon Kaen University, Khon Kaen, Thailand"
 license: MIT
+doi: "10.5281/zenodo.25482492"
 repository-code: "https://github.com/Peckkie/Mirror-mirror-Can-pre-trained-networks-unlearn-flip-invariance-"
 keywords:
   - "machine unlearning"

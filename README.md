@@ -7,6 +7,7 @@
 ![Python](https://img.shields.io/badge/Python-3.6%20%7C%203.9-3776AB?logo=python&logoColor=white)
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-2.6%20%7C%202.10-FF6F00?logo=tensorflow&logoColor=white)
 ![Backbones](https://img.shields.io/badge/backbones-EfficientNet--B5%20%7C%20ResNet--152V2%20%7C%20ViT--L%2F32-257de0)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25482492.svg)](https://doi.org/10.5281/zenodo.25482492)
 
 [Idea](#the-idea) · [Contents](#contents) · [Quick start](#quick-start) · [Environments](#environments) · [Data](#data) · [Citation](#citation) · [License](#license)
 
@@ -105,9 +106,9 @@ Stage 2 can be run on your own images. The two columns it needs are described in
 
 ## Citation
 
-Please cite the paper; its reference will be added here when it is published. Each release of this code is archived on
-Zenodo with its own DOI. GitHub shows the reference of the code under "Cite this repository", from
-[`CITATION.cff`](CITATION.cff).
+Please cite the paper; its reference will be added here when it is published. The code is archived on Zenodo:
+[doi:10.5281/zenodo.25482492](https://doi.org/10.5281/zenodo.25482492) (all versions; each release also has its own DOI).
+GitHub shows the reference of the code under "Cite this repository", from [`CITATION.cff`](CITATION.cff).
 
 ## License
 
